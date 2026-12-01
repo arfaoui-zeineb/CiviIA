@@ -39,12 +39,19 @@ Suggested attributes:
 - description
 - cost
 
+### MongoDB collections
+
+| Collection | Entity |
+|---|---|
+| `equipments` | `Equipment` |
+| `maintenance_records` | `MaintenanceRecord` |
+
 ### Enumerations
 
 | Enumeration | Values |
 |---|---|
-| EquipmentType | to be confirmed |
-| EquipmentStatus | to be confirmed |
+| EquipmentType | `STREET_LIGHT`, `WASTE_BIN`, `BENCH`, `ROAD_SIGN` |
+| EquipmentStatus | `IN_SERVICE`, `FAULTY`, `UNDER_MAINTENANCE`, `DECOMMISSIONED` |
 
 ### Business Rules
 
@@ -60,15 +67,15 @@ Cross-service references are kept as external identifiers, without any inter-dat
 - Java
 - Spring Boot
 - Spring Web
-- Spring Data JPA
-- MySQL (database)
+- Spring Data MongoDB
+- MongoDB (database)
 
 ## 5. API Endpoints
 
 ### Equipment
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/equipments` | Get all equipments (filters: zone, type, status, GPS proximity) |
+| GET | `/api/equipments` | Get all equipments (filters: `zone`, `type`, `status`, `lat`, `lng`, `radiusKm`; paginated) |
 | GET | `/api/equipments/{id}` | Get equipment by ID |
 | POST | `/api/equipments` | Create equipment |
 | PUT | `/api/equipments/{id}` | Update equipment |
@@ -79,8 +86,14 @@ Cross-service references are kept as external identifiers, without any inter-dat
 |---|---|---|
 | GET | `/api/equipments/{id}/maintenance-records` | Get the maintenance history of an equipment |
 | POST | `/api/equipments/{id}/maintenance-records` | Add a maintenance record |
+| GET | `/api/maintenance-records/{id}` | Get a maintenance record by ID |
 | PUT | `/api/maintenance-records/{id}` | Update a maintenance record |
 | DELETE | `/api/maintenance-records/{id}` | Delete a maintenance record |
+
+### API documentation
+
+- Swagger UI: `/swagger-ui.html`
+- OpenAPI JSON: `/v3/api-docs`
 
 ## 6. Project Structure
 
