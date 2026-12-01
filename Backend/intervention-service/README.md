@@ -76,20 +76,24 @@ Suggested attributes:
 
 ## 5. API Endpoints
 
+All dates use ISO-8601 format. `incidentId`, `departmentId`, `employeeId` and
+`resourceId` are identifiers owned by other services; this service does not
+create foreign keys to those services.
+
 ### Intervention
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/interventions` | Get all interventions |
 | GET | `/api/interventions/{id}` | Get intervention by ID |
-| POST | `/api/interventions` | Create intervention |
+| POST | `/api/interventions` | Create intervention (`incidentId`, `departmentId`, `title`, `description`, `plannedAt`) |
 | PUT | `/api/interventions/{id}` | Update intervention |
-| DELETE | `/api/interventions/{id}` | Cancel intervention |
+| DELETE | `/api/interventions/{id}` | Cancel intervention (logical deletion) |
 
 ### Intervention Task
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/interventions/{id}/tasks` | Get tasks of an intervention |
-| POST | `/api/interventions/{id}/tasks` | Add a task to an intervention |
+| POST | `/api/interventions/{id}/tasks` | Add a task (`description`, optional `status`, optional `dueDate`) |
 | PUT | `/api/intervention-tasks/{id}` | Update a task |
 | DELETE | `/api/intervention-tasks/{id}` | Delete a task |
 
@@ -97,10 +101,38 @@ Suggested attributes:
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/interventions/{id}/evidence` | Get evidence of an intervention |
-| POST | `/api/interventions/{id}/evidence` | Add evidence to an intervention |
+| POST | `/api/interventions/{id}/evidence` | Add evidence (`imageUrl`, optional `description`) |
 | DELETE | `/api/intervention-evidence/{id}` | Delete intervention evidence |
 
-## 6. Project Structure
+### Intervention Assignment
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/interventions/{id}/assignments` | Get assignments of an intervention |
+| POST | `/api/interventions/{id}/assignments` | Assign an employee (`employeeId`, `role`) |
+| PUT | `/api/intervention-assignments/{id}` | Update an assignment |
+| DELETE | `/api/intervention-assignments/{id}` | Remove an assignment |
+
+### Intervention Resource
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/interventions/{id}/resources` | Get resources of an intervention |
+| POST | `/api/interventions/{id}/resources` | Add a resource (`resourceId`, `quantity`) |
+| PUT | `/api/intervention-resources/{id}` | Update a resource assignment |
+| DELETE | `/api/intervention-resources/{id}` | Remove a resource assignment |
+
+Intervention statuses: `PLANNED`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`.
+Task statuses: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`.
+Invalid input returns HTTP 400, missing records return HTTP 404, and conflicting
+operations (for example cancelling a completed intervention) return HTTP 409.
+
+## 6. OpenAPI / Swagger UI
+
+Start the service and open `http://localhost:8085/swagger-ui.html`.
+The UI is also accessible at `http://localhost:8085/swagger-ui/index.html`.
+The generated OpenAPI document is available at `http://localhost:8085/v3/api-docs`.
+Use the **Try it out** button in Swagger UI to call the endpoints locally.
+
+## 7. Project Structure
 
 ```
 intervention-service/
@@ -112,7 +144,7 @@ intervention-service/
 └── README.md
 ```
 
-## 7. Class Diagram
+## 8. Class Diagram
 
 ![Class diagram](../../Documentation/Diagrams/class-diagram-intervention-service.png)
 

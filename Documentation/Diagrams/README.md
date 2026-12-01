@@ -1,9 +1,9 @@
 # Diagrammes de classes — CiviIA
 
-Diagrammes de classes des 7 microservices de la plateforme **CiviIA**, établis à partir de la
+Diagrammes de classes des 6 microservices de la plateforme **CiviIA**, établis à partir de la
 spécification `CivicPulse — Architecture finale`.
 
-Les sept diagrammes par microservice partagent le même thème :
+Les six diagrammes par microservice partagent le même thème :
 
 - un en-tête pastel par microservice ;
 - les relations UML : composition (◆), agrégation (◇), association (→) ;
@@ -12,7 +12,7 @@ Les sept diagrammes par microservice partagent le même thème :
 
 ## Vue globale
 
-Diagramme de classes global de la plateforme, couvrant les 7 microservices et le paquet `external` (identité fournie par Keycloak).
+Diagramme de classes global de la plateforme, couvrant les 6 microservices (image fournie telle quelle, PNG 8191 × 4404).
 
 ![Diagramme de classes global](class-diagram-global.png)
 
@@ -20,22 +20,21 @@ Diagramme de classes global de la plateforme, couvrant les 7 microservices et le
 
 | Microservice | Entités | Diagramme |
 |---|---|---|
-| Infrastructure Service | 2 | [PNG](class-diagram-infrastructure-service.png) · [SVG](class-diagram-infrastructure-service.svg) |
+| User Service | 4 | [PNG](class-diagram-user-service.png) · [SVG](class-diagram-user-service.svg) |
 | Report Service | 4 | [PNG](class-diagram-report-service.png) · [SVG](class-diagram-report-service.svg) |
-| Municipal Communication & Events Service | 6 | [PNG](class-diagram-municipal-communication-events-service.png) · [SVG](class-diagram-municipal-communication-events-service.svg) |
-| Resource & Logistics Service | 3 | [PNG](class-diagram-resource-logistics-service.png) · [SVG](class-diagram-resource-logistics-service.svg) |
+| Incident Service | 5 | [PNG](class-diagram-incident-service.png) · [SVG](class-diagram-incident-service.svg) |
+| Municipal Management Service | 5 | [PNG](class-diagram-municipal-management-service.png) · [SVG](class-diagram-municipal-management-service.svg) |
 | Intervention Service | 6 | [PNG](class-diagram-intervention-service.png) · [SVG](class-diagram-intervention-service.svg) |
 | Citizen Engagement Service | 5 | [PNG](class-diagram-citizen-engagement-service.png) · [SVG](class-diagram-citizen-engagement-service.svg) |
-| Urban Insights & Prediction Service | 7 | [PNG](class-diagram-urban-insights-prediction-service.png) · [SVG](class-diagram-urban-insights-prediction-service.svg) |
 
 Le service Intervention comporte 6 classes : les 5 entités du PDF, plus `Resource`
 (référencée par `InterventionResource.resourceId`).
 
-## 1. Infrastructure Service
+## 1. User Service
 
-Domaine : parc d'équipements urbains et carnet d'entretien.
+Domaine : identité — comptes, profils, rôles et accès.
 
-![Infrastructure Service](class-diagram-infrastructure-service.png)
+![User Service](class-diagram-user-service.png)
 
 ## 2. Report Service
 
@@ -43,17 +42,17 @@ Domaine : signalements, photos et catégories.
 
 ![Report Service](class-diagram-report-service.png)
 
-## 3. Municipal Communication & Events Service
+## 3. Incident Service
 
-Domaine : annonces officielles, événements et inscriptions.
+Domaine : regroupement, doublons et priorité.
 
-![Municipal Communication & Events Service](class-diagram-municipal-communication-events-service.png)
+![Incident Service](class-diagram-incident-service.png)
 
-## 4. Resource & Logistics Service
+## 4. Municipal Management Service
 
-Domaine : équipes, ressources matérielles et réservations.
+Domaine : municipalités, départements et agents.
 
-![Resource & Logistics Service](class-diagram-resource-logistics-service.png)
+![Municipal Management Service](class-diagram-municipal-management-service.png)
 
 ## 5. Intervention Service
 
@@ -66,9 +65,3 @@ Domaine : planification, affectations et travaux.
 Domaine : confirmations, commentaires et évaluations.
 
 ![Citizen Engagement Service](class-diagram-citizen-engagement-service.png)
-
-## 7. Urban Insights & Prediction Service
-
-Domaine : modèles ML, prédictions, hotspots, alertes et indicateurs.
-
-![Urban Insights & Prediction Service](class-diagram-urban-insights-prediction-service.png)
