@@ -1,5 +1,6 @@
 package com.civia.infrastructureservice.exception;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -22,6 +23,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<ErrorResponse> conflict(ConflictException e) {
         return build(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity<ErrorResponse> duplicateKey(DuplicateKeyException e) {
+        return build(HttpStatus.CONFLICT, "Référence déjà utilisée");
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
