@@ -8,6 +8,6 @@ import java.util.List;
 
 @Repository
 public interface AttachmentRepository extends JpaRepository<Attachment, Long> {
-    List<Attachment> findByAnnouncementId(Long announcementId);
+    List<Attachment> findByAnnouncement_Id(Long announcementId);
 }
 

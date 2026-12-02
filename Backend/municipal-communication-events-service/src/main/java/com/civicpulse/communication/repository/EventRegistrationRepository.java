@@ -12,11 +12,13 @@ import java.util.Optional;
 @Repository
 public interface EventRegistrationRepository extends JpaRepository<EventRegistration, Long> {
 
-    boolean existsByEventIdAndUserIdAndStatus(Long eventId, Long userId, RegistrationStatus status);
+    boolean existsByEvent_IdAndUserIdAndStatus(
+            Long eventId, Long userId, RegistrationStatus status);
 
-    Optional<EventRegistration> findByEventIdAndUserIdAndStatus(Long eventId, Long userId, RegistrationStatus status);
+    Optional<EventRegistration> findByEvent_IdAndUserIdAndStatus(
+            Long eventId, Long userId, RegistrationStatus status);
 
-    Page<EventRegistration> findByEventId(Long eventId, Pageable pageable);
+    Page<EventRegistration> findByEvent_Id(Long eventId, Pageable pageable);
 
     Page<EventRegistration> findByUserId(Long userId, Pageable pageable);
 }

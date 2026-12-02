@@ -152,7 +152,7 @@ class EventBusinessRulesTest {
     @DisplayName("Règle 3: Un utilisateur n'a qu'UNE inscription active par événement")
     void shouldRejectDuplicateRegistrationForSameUser() {
         when(eventRepository.findById(100L)).thenReturn(Optional.of(openEvent));
-        when(registrationRepository.existsByEventIdAndUserIdAndStatus(100L, 42L, RegistrationStatus.REGISTERED))
+        when(registrationRepository.existsByEvent_IdAndUserIdAndStatus(100L, 42L, RegistrationStatus.REGISTERED))
                 .thenReturn(true);
 
         assertThatThrownBy(() -> eventService.registerUser(100L, 42L))
@@ -164,8 +164,8 @@ class EventBusinessRulesTest {
     @DisplayName("Règle 1: Inscription refusée si registeredCount >= capacity")
     void shouldRejectRegistrationWhenEventIsFull() {
         when(eventRepository.findById(100L)).thenReturn(Optional.of(openEvent));
-        when(registrationRepository.existsByEventIdAndUserIdAndStatus(100L, 42L, RegistrationStatus.REGISTERED))
-                .thenReturn(false);
+        when(registrationRepository.existsByEvent_IdAndUserIdAndStatus(100L, 42L, RegistrationStatus.REGISTERED))
+                    .thenReturn(false);
         // Simulate SQL atomic update failure (capacity reached)
         when(eventRepository.incrementRegisteredCountIfAvailable(100L)).thenReturn(0);
 
@@ -206,7 +206,7 @@ class EventBusinessRulesTest {
                 .registeredAt(OffsetDateTime.now().minusHours(2))
                 .build();
 
-        when(registrationRepository.findByEventIdAndUserIdAndStatus(100L, 42L, RegistrationStatus.REGISTERED))
+        when(registrationRepository.findByEvent_IdAndUserIdAndStatus(100L, 42L, RegistrationStatus.REGISTERED))
                 .thenReturn(Optional.of(activeReg));
 
         var response = eventService.cancelRegistration(100L, 42L);

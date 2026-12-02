@@ -227,7 +227,7 @@ public class AnnouncementServiceImpl implements AnnouncementService {
         if (!announcementRepository.existsById(announcementId)) {
             throw new ResourceNotFoundException("Announcement", announcementId);
         }
-        return attachmentRepository.findByAnnouncementId(announcementId)
+        return attachmentRepository.findByAnnouncement_Id(announcementId)
                 .stream()
                 .map(attachmentMapper::toResponse)
                 .toList();

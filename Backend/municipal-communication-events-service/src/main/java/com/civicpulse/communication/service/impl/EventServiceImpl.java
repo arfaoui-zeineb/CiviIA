@@ -262,7 +262,7 @@ public class EventServiceImpl implements EventService {
         }
 
         // Rule 3: Un utilisateur n'a qu'UNE inscription active par événement
-        if (registrationRepository.existsByEventIdAndUserIdAndStatus(eventId, userId, RegistrationStatus.REGISTERED)) {
+        if (registrationRepository.existsByEvent_IdAndUserIdAndStatus(eventId, userId, RegistrationStatus.REGISTERED)) {
             throw new ConflictException(
                     "User already has an active registration for this event",
                     "DUPLICATE_REGISTRATION");
@@ -299,7 +299,7 @@ public class EventServiceImpl implements EventService {
     @Override
     @Transactional
     public EventRegistrationResponse cancelRegistration(Long eventId, Long userId) {
-        EventRegistration registration = registrationRepository.findByEventIdAndUserIdAndStatus(
+        EventRegistration registration = registrationRepository.findByEvent_IdAndUserIdAndStatus(
                 eventId, userId, RegistrationStatus.REGISTERED)
                 .orElseThrow(() -> new ResourceNotFoundException("Active Registration for user " + userId + " on event", eventId));
 
@@ -321,7 +321,7 @@ public class EventServiceImpl implements EventService {
         if (!eventRepository.existsById(eventId)) {
             throw new ResourceNotFoundException("Event", eventId);
         }
-        return registrationRepository.findByEventId(eventId, pageable)
+        return registrationRepository.findByEvent_Id(eventId, pageable)
                 .map(registrationMapper::toResponse);
     }
 }
