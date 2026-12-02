@@ -45,3 +45,4 @@ public class ReportHistoryServiceImpl implements ReportHistoryService {
         return PageResponse.from(page);
     }
 }
+

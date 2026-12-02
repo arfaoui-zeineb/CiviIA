@@ -23,3 +23,4 @@ public record ErrorResponse(
         this(Instant.now(), status, error, message, path, Collections.emptyList());
     }
 }
+

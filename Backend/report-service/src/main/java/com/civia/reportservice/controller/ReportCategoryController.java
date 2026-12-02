@@ -97,3 +97,4 @@ public class ReportCategoryController {
         return ResponseEntity.noContent().build();
     }
 }
+

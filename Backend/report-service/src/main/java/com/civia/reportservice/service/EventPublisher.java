@@ -9,3 +9,4 @@ import com.civia.reportservice.model.entity.OutboxEvent;
 public interface EventPublisher {
     void publish(OutboxEvent event);
 }
+

@@ -112,3 +112,4 @@ public class ReportMapper {
         // Status is deliberately untouched
     }
 }
+

@@ -69,7 +69,7 @@ public class Report {
      * No JPA relationship or FK constraint.
      */
     @Column(name = "equipment_id")
-    private Long equipmentId;
+    private String equipmentId;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -123,3 +123,4 @@ public class Report {
                 : getClass().hashCode();
     }
 }
+

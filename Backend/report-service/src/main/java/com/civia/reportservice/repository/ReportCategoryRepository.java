@@ -12,3 +12,4 @@ public interface ReportCategoryRepository extends JpaRepository<ReportCategory, 
     boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
     Optional<ReportCategory> findByNameIgnoreCase(String name);
 }
+

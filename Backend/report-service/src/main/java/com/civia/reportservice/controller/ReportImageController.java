@@ -73,3 +73,4 @@ public class ReportImageController {
         return ResponseEntity.noContent().build();
     }
 }
+

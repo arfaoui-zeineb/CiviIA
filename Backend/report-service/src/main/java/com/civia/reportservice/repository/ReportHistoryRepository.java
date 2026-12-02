@@ -13,3 +13,4 @@ public interface ReportHistoryRepository extends JpaRepository<ReportHistory, Lo
     Page<ReportHistory> findByReportId(Long reportId, Pageable pageable);
     List<ReportHistory> findByReportIdOrderByChangedAtAsc(Long reportId);
 }
+

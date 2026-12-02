@@ -18,7 +18,7 @@ public class ReportSpecification {
             ReportStatus status,
             Long categoryId,
             Long userId,
-            Long equipmentId,
+            String equipmentId,
             Instant createdFrom,
             Instant createdTo,
             String searchTitle
@@ -59,3 +59,4 @@ public class ReportSpecification {
         };
     }
 }
+

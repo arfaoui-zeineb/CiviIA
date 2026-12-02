@@ -84,3 +84,4 @@ public class ReportHistory {
                 : getClass().hashCode();
     }
 }
+

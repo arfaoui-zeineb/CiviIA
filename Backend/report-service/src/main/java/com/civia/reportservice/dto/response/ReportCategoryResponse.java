@@ -4,3 +4,4 @@ public record ReportCategoryResponse(
         Long id,
         String name
 ) {}
+

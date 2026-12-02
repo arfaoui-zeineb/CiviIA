@@ -27,5 +27,6 @@ public record UpdateReportRequest(
         @NotNull(message = "CategoryId is required")
         Long categoryId,
 
-        Long equipmentId
+        String equipmentId
 ) {}
+

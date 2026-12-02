@@ -71,3 +71,4 @@ public class ReportImage {
                 : getClass().hashCode();
     }
 }
+

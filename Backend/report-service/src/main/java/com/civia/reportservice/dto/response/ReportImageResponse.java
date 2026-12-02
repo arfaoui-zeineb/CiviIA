@@ -8,3 +8,4 @@ public record ReportImageResponse(
         String cloudinaryUrl,
         Instant takenAt
 ) {}
+

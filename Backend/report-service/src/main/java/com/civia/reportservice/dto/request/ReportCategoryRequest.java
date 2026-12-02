@@ -8,3 +8,4 @@ public record ReportCategoryRequest(
         @Size(max = 100, message = "Category name must not exceed 100 characters")
         String name
 ) {}
+

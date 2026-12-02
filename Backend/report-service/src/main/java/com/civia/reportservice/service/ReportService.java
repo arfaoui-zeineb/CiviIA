@@ -21,7 +21,7 @@ public interface ReportService {
             ReportStatus status,
             Long categoryId,
             Long userId,
-            Long equipmentId,
+            String equipmentId,
             Instant createdFrom,
             Instant createdTo,
             String searchTitle,
@@ -44,3 +44,4 @@ public interface ReportService {
 
     ReportDetailResponse closeReport(Long id);
 }
+

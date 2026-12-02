@@ -15,4 +15,7 @@ public class PostRequest {
     private String title;
     private String content;
 
+    private Double latitude;
+    private Double longitude;
+    private Long categoryId;
 }

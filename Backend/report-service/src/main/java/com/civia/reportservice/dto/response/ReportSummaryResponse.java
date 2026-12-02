@@ -12,8 +12,9 @@ public record ReportSummaryResponse(
         Double longitude,
         ReportStatus status,
         Long userId,
-        Long equipmentId,
+        String equipmentId,
         Instant createdAt,
         ReportCategoryResponse category,
         int imagesCount
 ) {}
+

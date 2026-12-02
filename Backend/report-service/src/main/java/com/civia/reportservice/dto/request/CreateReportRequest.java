@@ -33,7 +33,8 @@ public record CreateReportRequest(
         @NotNull(message = "UserId is required")
         Long userId,
 
-        Long equipmentId,
+        String equipmentId,
 
         List<String> imageUrls
 ) {}
+

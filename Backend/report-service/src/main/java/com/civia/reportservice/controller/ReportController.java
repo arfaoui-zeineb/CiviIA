@@ -67,7 +67,7 @@ public class ReportController {
             @Parameter(description = "Filter by status") @RequestParam(required = false) ReportStatus status,
             @Parameter(description = "Filter by category ID") @RequestParam(required = false) Long categoryId,
             @Parameter(description = "Filter by citizen user ID") @RequestParam(required = false) Long userId,
-            @Parameter(description = "Filter by equipment ID") @RequestParam(required = false) Long equipmentId,
+            @Parameter(description = "Filter by equipment ID") @RequestParam(required = false) String equipmentId,
             @Parameter(description = "Created from (ISO 8601)") @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant createdFrom,
             @Parameter(description = "Created to (ISO 8601)") @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant createdTo,
             @Parameter(description = "Search keyword in title") @RequestParam(required = false) String search,
@@ -182,3 +182,4 @@ public class ReportController {
         return ResponseEntity.ok(reportService.closeReport(id));
     }
 }
+

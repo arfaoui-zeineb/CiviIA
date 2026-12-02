@@ -13,6 +13,7 @@ public record ReportCreatedEventPayload(
         Double latitude,
         Double longitude,
         ReportStatus status,
-        Long equipmentId,
+        String equipmentId,
         Instant createdAt
 ) {}
+

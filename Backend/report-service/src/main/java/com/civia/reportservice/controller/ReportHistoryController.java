@@ -39,3 +39,4 @@ public class ReportHistoryController {
         return ResponseEntity.ok(historyService.getHistoryByReportId(reportId, pageable));
     }
 }
+

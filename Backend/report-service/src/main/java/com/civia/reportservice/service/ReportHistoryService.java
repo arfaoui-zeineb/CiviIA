@@ -7,3 +7,4 @@ import org.springframework.data.domain.Pageable;
 public interface ReportHistoryService {
     PageResponse<ReportHistoryResponse> getHistoryByReportId(Long reportId, Pageable pageable);
 }
+

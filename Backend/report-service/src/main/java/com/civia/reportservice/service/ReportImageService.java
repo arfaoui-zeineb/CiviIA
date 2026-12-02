@@ -10,3 +10,4 @@ public interface ReportImageService {
     ReportImageResponse addImage(Long reportId, ReportImageRequest request);
     void deleteImage(Long reportId, Long imageId);
 }
+

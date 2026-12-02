@@ -20,5 +20,6 @@ public record PatchReportRequest(
 
         Long categoryId,
 
-        Long equipmentId
+        String equipmentId
 ) {}
+

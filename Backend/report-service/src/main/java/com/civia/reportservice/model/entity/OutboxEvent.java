@@ -71,3 +71,4 @@ public class OutboxEvent {
         return getClass().hashCode();
     }
 }
+

@@ -7,7 +7,12 @@ import com.civia.citizenengagementservice.entities.Post;
 import com.civia.citizenengagementservice.enums.PostStatus;
 import com.civia.citizenengagementservice.repository.PostRepository;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -15,73 +20,95 @@ import java.util.List;
 public class PostService {
 
     private final PostRepository postRepository;
+    private final RestTemplate restTemplate;
 
-    public PostService(PostRepository postRepository) {
+    public PostService(PostRepository postRepository, RestTemplate restTemplate) {
         this.postRepository = postRepository;
+        this.restTemplate = restTemplate;
     }
 
-    // 1. Create a new post
     public PostResponse createPost(PostRequest request) {
 
-        // Check if a post already exists for this incident
         if (postRepository.existsByIncidentId(request.getIncidentId())) {
             throw new RuntimeException(
                     "A post already exists for this incident"
             );
         }
 
-        Post post = new Post();
+        var reportRequest = new java.util.HashMap<String, Object>();
 
+        reportRequest.put("title", request.getTitle());
+        reportRequest.put("description", request.getContent());
+        reportRequest.put("latitude", request.getLatitude());
+        reportRequest.put("longitude", request.getLongitude());
+        reportRequest.put("categoryId", request.getCategoryId());
+        reportRequest.put("userId", request.getAuthorId());
+        reportRequest.put("equipmentId", null);
+        reportRequest.put("imageUrls", null);
+
+        try {
+            restTemplate.postForObject(
+                    "http://report-service/api/v1/reports",
+                    reportRequest,
+                    Object.class
+            );
+
+        } catch (HttpClientErrorException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "Report Service rejected the request: " + e.getResponseBodyAsString(),
+                    e
+            );
+
+        } catch (RestClientException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "Unable to communicate with Report Service",
+                    e
+            );
+        }
+
+        Post post = new Post();
         post.setIncidentId(request.getIncidentId());
         post.setAuthorId(request.getAuthorId());
         post.setTitle(request.getTitle());
         post.setContent(request.getContent());
-
-        // Initial status
         post.setStatus(PostStatus.OPEN);
-
-        // Initial confirmation count
         post.setConfirmationCount(0);
 
-        Post savedPost = postRepository.save(post);
-
-        return mapToResponse(savedPost);
+        return mapToResponse(postRepository.save(post));
     }
 
-    // 2. Get all posts
     public List<PostResponse> getAllPosts() {
-
         return postRepository.findAll()
                 .stream()
                 .map(this::mapToResponse)
                 .toList();
     }
 
-    // 3. Get a post by its ID
     public PostResponse getPostById(Long id) {
 
         Post post = postRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Post not found")
-                );
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Post not found"
+                ));
 
         return mapToResponse(post);
     }
 
-    // 4. Get a post by incident ID
     public PostResponse getPostByIncidentId(Long incidentId) {
 
         Post post = postRepository.findByIncidentId(incidentId)
-                .orElseThrow(() ->
-                        new RuntimeException("Post not found for this incident")
-                );
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Post not found for incident: " + incidentId
+                ));
 
         return mapToResponse(post);
     }
 
-    // Convert Entity into Response DTO
     private PostResponse mapToResponse(Post post) {
-
         return new PostResponse(
                 post.getId(),
                 post.getIncidentId(),
@@ -93,13 +120,14 @@ public class PostService {
         );
     }
 
-    // 5. Update an existing post
     public PostResponse updatePost(Long id, PostRequest request) {
 
         Post post = postRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Post not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Post not found"
+                ));
 
-        // Check whether another post already uses this incident ID
         if (!post.getIncidentId().equals(request.getIncidentId())
                 && postRepository.existsByIncidentId(request.getIncidentId())) {
             throw new RuntimeException("This incident already has a post");
@@ -110,18 +138,17 @@ public class PostService {
         post.setTitle(request.getTitle());
         post.setContent(request.getContent());
 
-        Post updatedPost = postRepository.save(post);
-
-        return mapToResponse(updatedPost);
+        return mapToResponse(postRepository.save(post));
     }
 
-    // 6. Delete a post
     public void deletePost(Long id) {
 
         Post post = postRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Post not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Post not found"
+                ));
 
         postRepository.delete(post);
     }
-
 }

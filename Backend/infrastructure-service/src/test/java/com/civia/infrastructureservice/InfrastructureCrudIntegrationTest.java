@@ -1,3 +1,4 @@
+
 package com.civia.infrastructureservice;
 
 import com.civia.infrastructureservice.exception.ErrorResponse;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.index.IndexInfo;
@@ -18,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 
@@ -26,6 +29,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -49,6 +53,8 @@ class InfrastructureCrudIntegrationTest {
 
     @Autowired
     private MongoTemplate mongoTemplate;
+    @MockitoBean
+    private RestTemplate restTemplate;
 
     @BeforeEach
     void cleanDatabase() {
@@ -162,9 +168,21 @@ class InfrastructureCrudIntegrationTest {
     void maintenanceRecordCrudShouldWork() throws Exception {
         String equipmentId = createEquipment("REF-CRUD-MAINTENANCE");
 
+        when(restTemplate.getForObject(
+                "http://intervention-service/api/interventions/{id}",
+                Object.class,
+                "1"
+        )).thenReturn(new Object());
+
+        when(restTemplate.getForObject(
+                "http://intervention-service/api/interventions/{id}",
+                Object.class,
+                "2"
+        )).thenReturn(new Object());
+
         String response = mockMvc.perform(post("/api/equipments/{id}/maintenance-records", equipmentId)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(maintenanceJson("2026-03-10", "Réparation lampadaire", 120.5, "INT-1")))
+                        .content(maintenanceJson("2026-03-10", "Réparation lampadaire", 120.5, "1")))
                 .andExpect(status().isCreated())
                 .andExpect(header().string("Location", containsString("/api/maintenance-records/")))
                 .andReturn().getResponse().getContentAsString();
@@ -179,14 +197,14 @@ class InfrastructureCrudIntegrationTest {
         mockMvc.perform(get("/api/maintenance-records/{id}", maintenanceId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.description").value("Réparation lampadaire"))
-                .andExpect(jsonPath("$.interventionId").value("INT-1"));
+                .andExpect(jsonPath("$.interventionId").value("1"));
 
         mockMvc.perform(put("/api/maintenance-records/{id}", maintenanceId)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(maintenanceJson("2026-03-12", "Réparation et contrôle", 145.0, "INT-2")))
+                        .content(maintenanceJson("2026-03-12", "Réparation et contrôle", 145.0, "2")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.description").value("Réparation et contrôle"))
-                .andExpect(jsonPath("$.interventionId").value("INT-2"));
+                .andExpect(jsonPath("$.interventionId").value("2"));
 
         mockMvc.perform(delete("/api/maintenance-records/{id}", maintenanceId))
                 .andExpect(status().isNoContent());

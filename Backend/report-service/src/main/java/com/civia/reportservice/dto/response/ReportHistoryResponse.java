@@ -11,3 +11,4 @@ public record ReportHistoryResponse(
         ReportStatus newStatus,
         Instant changedAt
 ) {}
+

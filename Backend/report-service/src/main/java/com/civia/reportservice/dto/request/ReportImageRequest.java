@@ -12,3 +12,4 @@ public record ReportImageRequest(
 
         Instant takenAt
 ) {}
+

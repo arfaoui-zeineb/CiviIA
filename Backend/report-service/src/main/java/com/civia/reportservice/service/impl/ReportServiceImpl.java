@@ -1,3 +1,4 @@
+
 package com.civia.reportservice.service.impl;
 
 import com.civia.reportservice.dto.event.ReportCreatedEventPayload;
@@ -27,6 +28,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
 
 import java.time.Instant;
 
@@ -39,12 +43,18 @@ public class ReportServiceImpl implements ReportService {
     private final ReportCategoryRepository categoryRepository;
     private final ReportMapper reportMapper;
     private final OutboxEventService outboxEventService;
+    private final RestTemplate restTemplate;
 
     @Override
     @Transactional
     public ReportDetailResponse createReport(CreateReportRequest request) {
+
+        // Validate equipment through Infrastructure Service
+        validateEquipmentExists(request.equipmentId());
+
         ReportCategory category = categoryRepository.findById(request.categoryId())
-                .orElseThrow(() -> new ResourceNotFoundException("ReportCategory not found with id: " + request.categoryId()));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "ReportCategory not found with id: " + request.categoryId()));
 
         Report report = reportMapper.toEntity(request, category);
 
@@ -72,10 +82,42 @@ public class ReportServiceImpl implements ReportService {
                 saved.getEquipmentId(),
                 saved.getCreatedAt()
         );
+
         outboxEventService.recordEvent(saved.getId(), "ReportCreated", payload);
 
-        log.info("Created report [id={}, title='{}', status={}]", saved.getId(), saved.getTitle(), saved.getStatus());
+        log.info("Created report [id={}, title='{}', status={}]",
+                saved.getId(), saved.getTitle(), saved.getStatus());
+
         return reportMapper.toDetailResponse(saved);
+    }
+
+    private void validateEquipmentExists(String equipmentId) {
+        if (equipmentId == null) {
+            return;
+        }
+
+        try {
+            restTemplate.getForObject(
+                    "http://infrastructure-service/api/equipments/{id}",
+                    Object.class,
+                    equipmentId
+            );
+
+            log.info("Equipment {} successfully validated through Eureka", equipmentId);
+
+        } catch (HttpClientErrorException.NotFound e) {
+            throw new ResourceNotFoundException(
+                    "Equipment not found in Infrastructure Service: " + equipmentId
+            );
+
+        } catch (RestClientException e) {
+            log.error("Could not communicate with Infrastructure Service: {}",
+                    e.getMessage());
+
+            throw new IllegalStateException(
+                    "Unable to validate equipment " + equipmentId, e
+            );
+        }
     }
 
     @Override
@@ -91,20 +133,15 @@ public class ReportServiceImpl implements ReportService {
             ReportStatus status,
             Long categoryId,
             Long userId,
-            Long equipmentId,
+            String equipmentId,
             Instant createdFrom,
             Instant createdTo,
             String searchTitle,
             Pageable pageable
     ) {
         Specification<Report> spec = ReportSpecification.withFilters(
-                status,
-                categoryId,
-                userId,
-                equipmentId,
-                createdFrom,
-                createdTo,
-                searchTitle
+                status, categoryId, userId, equipmentId,
+                createdFrom, createdTo, searchTitle
         );
 
         Page<ReportSummaryResponse> page = reportRepository.findAll(spec, pageable)
@@ -119,15 +156,18 @@ public class ReportServiceImpl implements ReportService {
         Report report = findReportOrThrow(id);
 
         ReportCategory category = report.getCategory();
+
         if (!category.getId().equals(request.categoryId())) {
             category = categoryRepository.findById(request.categoryId())
-                    .orElseThrow(() -> new ResourceNotFoundException("ReportCategory not found with id: " + request.categoryId()));
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "ReportCategory not found with id: " + request.categoryId()));
         }
 
         reportMapper.updateEntityFromRequest(report, request, category);
         Report updated = reportRepository.save(report);
 
         log.info("Updated report [id={}, title='{}']", updated.getId(), updated.getTitle());
+
         return reportMapper.toDetailResponse(updated);
     }
 
@@ -137,15 +177,19 @@ public class ReportServiceImpl implements ReportService {
         Report report = findReportOrThrow(id);
 
         ReportCategory newCategory = null;
-        if (request.categoryId() != null && !request.categoryId().equals(report.getCategory().getId())) {
+
+        if (request.categoryId() != null
+                && !request.categoryId().equals(report.getCategory().getId())) {
             newCategory = categoryRepository.findById(request.categoryId())
-                    .orElseThrow(() -> new ResourceNotFoundException("ReportCategory not found with id: " + request.categoryId()));
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "ReportCategory not found with id: " + request.categoryId()));
         }
 
         reportMapper.patchEntityFromRequest(report, request, newCategory);
         Report updated = reportRepository.save(report);
 
-        log.info("Patched report [id={}]", updated.getId());
+        log.info("Patched report [id={}]", id);
+
         return reportMapper.toDetailResponse(updated);
     }
 
@@ -192,9 +236,14 @@ public class ReportServiceImpl implements ReportService {
         ReportStatus currentStatus = report.getStatus();
 
         if (!currentStatus.canTransitionTo(targetStatus)) {
-            String message = String.format("Cannot transition report status from '%s' to '%s'. Allowed transitions: SUBMITTED->VALIDATED, SUBMITTED->REJECTED, VALIDATED->IN_PROGRESS, VALIDATED->REJECTED, IN_PROGRESS->RESOLVED, RESOLVED->CLOSED.",
-                    currentStatus, targetStatus);
-            log.warn("Invalid report status transition attempted [reportId={}, current={}, target={}]", id, currentStatus, targetStatus);
+            String message = String.format(
+                    "Cannot transition report status from '%s' to '%s'. Allowed transitions: SUBMITTED->VALIDATED, SUBMITTED->REJECTED, VALIDATED->IN_PROGRESS, VALIDATED->REJECTED, IN_PROGRESS->RESOLVED, RESOLVED->CLOSED.",
+                    currentStatus, targetStatus
+            );
+
+            log.warn("Invalid report status transition attempted [reportId={}, current={}, target={}]",
+                    id, currentStatus, targetStatus);
+
             throw new BusinessRuleException(message);
         }
 
@@ -203,25 +252,32 @@ public class ReportServiceImpl implements ReportService {
 
         // Outbox event: ReportStatusChanged in the SAME transaction
         Instant now = Instant.now();
+
         ReportStatusChangedEventPayload payload = new ReportStatusChangedEventPayload(
                 report.getId(),
                 currentStatus,
                 targetStatus,
                 now
         );
+
         outboxEventService.recordEvent(report.getId(), "ReportStatusChanged", payload);
 
-        log.info("Report status transitioned [reportId={}, oldStatus={}, newStatus={}]", id, currentStatus, targetStatus);
+        log.info("Report status transitioned [reportId={}, oldStatus={}, newStatus={}]",
+                id, currentStatus, targetStatus);
+
         return reportMapper.toDetailResponse(updated);
     }
 
     private Report findReportOrThrow(Long id) {
         return reportRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Report not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Report not found with id: " + id));
     }
 
     private Report findReportWithCategoryAndImagesOrThrow(Long id) {
         return reportRepository.findWithCategoryAndImagesById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Report not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Report not found with id: " + id));
     }
 }
+

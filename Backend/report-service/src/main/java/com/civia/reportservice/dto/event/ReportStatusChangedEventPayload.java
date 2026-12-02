@@ -10,3 +10,4 @@ public record ReportStatusChangedEventPayload(
         ReportStatus newStatus,
         Instant occurredAt
 ) {}
+

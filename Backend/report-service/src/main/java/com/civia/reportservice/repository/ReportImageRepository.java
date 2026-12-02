@@ -16,3 +16,4 @@ public interface ReportImageRepository extends JpaRepository<ReportImage, Long> 
     Optional<ReportImage> findByIdAndReportId(Long id, Long reportId);
     boolean existsByIdAndReportId(Long id, Long reportId);
 }
+

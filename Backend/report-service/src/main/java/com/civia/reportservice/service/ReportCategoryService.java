@@ -12,3 +12,4 @@ public interface ReportCategoryService {
     ReportCategoryResponse updateCategory(Long id, ReportCategoryRequest request);
     void deleteCategory(Long id);
 }
+

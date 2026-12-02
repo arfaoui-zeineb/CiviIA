@@ -11,3 +11,4 @@ import java.util.UUID;
 public interface OutboxEventRepository extends JpaRepository<OutboxEvent, UUID> {
     List<OutboxEvent> findByPublishedAtIsNullOrderByCreatedAtAsc();
 }
+

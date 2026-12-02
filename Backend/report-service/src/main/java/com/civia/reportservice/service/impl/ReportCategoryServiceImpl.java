@@ -89,3 +89,4 @@ public class ReportCategoryServiceImpl implements ReportCategoryService {
                 .orElseThrow(() -> new ResourceNotFoundException("ReportCategory not found with id: " + id));
     }
 }
+

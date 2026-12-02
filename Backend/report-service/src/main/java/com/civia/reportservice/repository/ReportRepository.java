@@ -18,3 +18,4 @@ public interface ReportRepository extends JpaRepository<Report, Long>, JpaSpecif
     @EntityGraph(attributePaths = {"category", "images"})
     Optional<Report> findWithCategoryAndImagesById(Long id);
 }
+
