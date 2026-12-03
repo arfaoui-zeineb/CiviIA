@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CiviIA | Service Discovery</title>
+    <link rel="stylesheet" href="/civia-dashboard.css">
+</head>
+<body>
+<main class="dashboard">
+    <header class="header">
+        <div class="brand">
+            <div class="logo">C</div>
+            <div>
+                <h1>CiviIA</h1>
+                <p>SERVICE DISCOVERY CENTER</p>
+            </div>
+        </div>
+        <span class="connection">
+                <span class="pulse"></span>
+                EUREKA CONNECTED
+            </span>
+    </header>
+
+    <section class="hero">
+        <p class="eyebrow">SYSTEM OVERVIEW</p>
+        <h2>Microservices Registry</h2>
+        <p>Monitor your CiviIA distributed architecture in real time.</p>
+    </section>
+
+    <section class="stats">
+        <article class="stat-card">
+            <span>TOTAL SERVICES</span>
+            <strong id="total">--</strong>
+        </article>
+        <article class="stat-card">
+            <span>HEALTHY INSTANCES</span>
+            <strong class="green" id="healthy">--</strong>
+        </article>
+        <article class="stat-card">
+            <span>UNAVAILABLE</span>
+            <strong class="red" id="unavailable">--</strong>
+        </article>
+    </section>
+
+    <section class="services">
+        <div class="section-heading">
+            <div>
+                <h2>Registered Applications</h2>
+                <p>Live instances discovered by Eureka</p>
+            </div>
+            <button id="refresh">↻ Refresh</button>
+        </div>
+
+        <div id="service-list" class="service-list">
+            <p class="loading">Loading registered applications...</p>
+        </div>
+    </section>
+
+    <footer>
+        CIVIA PROJECT · EUREKA DISCOVERY SERVER
+        <span id="last-updated"></span>
+    </footer>
+</main>
+
+<script src="/civia-dashboard.js"></script>
+</body>
+</html>
