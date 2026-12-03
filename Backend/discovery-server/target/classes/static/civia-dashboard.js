@@ -83,8 +83,7 @@ async function loadServices() {
 
             if (expected.centralSwagger) {
                 swaggerLink.textContent = "Central Swagger ↗";
-                swaggerLink.href =
-                    "http://localhost:8090/swagger-ui/index.html";
+                swaggerLink.href = "http://localhost:8090/swagger-ui/index.html";
             } else {
                 swaggerLink.textContent = "Swagger ↗";
                 swaggerLink.href =
