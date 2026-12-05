@@ -26,13 +26,15 @@ public class InterventionAssignmentController {
         this.service = service;
     }
 
-    @GetMapping("/api/interventions/{interventionId}/assignments")
+    @GetMapping({"/api/interventions/{interventionId}/assignments",
+            "/api/intervention/api/interventions/{interventionId}/assignments"})
     @Operation(summary = "Lister les affectations d'une intervention")
     public List<AssignmentResponse> findAll(@PathVariable Long interventionId) {
         return service.findAll(interventionId);
     }
 
-    @PostMapping("/api/interventions/{interventionId}/assignments")
+    @PostMapping({"/api/interventions/{interventionId}/assignments",
+            "/api/intervention/api/interventions/{interventionId}/assignments"})
     @Operation(summary = "Affecter un employé à une intervention")
     public ResponseEntity<AssignmentResponse> create(
             @PathVariable Long interventionId,
@@ -41,13 +43,13 @@ public class InterventionAssignmentController {
         return ResponseEntity.status(201).body(service.create(interventionId, request));
     }
 
-    @PutMapping("/api/intervention-assignments/{id}")
+    @PutMapping({"/api/intervention-assignments/{id}", "/api/intervention/api/intervention-assignments/{id}"})
     @Operation(summary = "Mettre à jour une affectation")
     public AssignmentResponse update(@PathVariable Long id, @Valid @RequestBody AssignmentRequest request) {
         return service.update(id, request);
     }
 
-    @DeleteMapping("/api/intervention-assignments/{id}")
+    @DeleteMapping({"/api/intervention-assignments/{id}", "/api/intervention/api/intervention-assignments/{id}"})
     @Operation(summary = "Retirer une affectation")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);

@@ -23,7 +23,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/reports/{reportId}/images")
+@RequestMapping({"/api/v1/reports/{reportId}/images", "/api/report/api/v1/reports/{reportId}/images"})
 @RequiredArgsConstructor
 @Tag(name = "Report Images", description = "Endpoints for managing images attached to reports")
 public class ReportImageController {

@@ -29,8 +29,8 @@ public class OpenApiConfig {
                                 .url("https://www.apache.org/licenses/LICENSE-2.0")))
                 .servers(List.of(
                         new Server()
-                                .url("/report-service")
-                                .description("API Gateway")
+                                .url("/")
+                                .description("Direct service or API Gateway")
                 ));
     }
 }

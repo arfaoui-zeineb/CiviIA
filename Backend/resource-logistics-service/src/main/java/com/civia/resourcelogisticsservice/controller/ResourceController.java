@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping({"/api/resources", "/Resource"})
+@RequestMapping({"/api/resources", "/Resource", "/api/resource-logistics/api/resources"})
 public class ResourceController {
 
     private final IResourceService resourceService;

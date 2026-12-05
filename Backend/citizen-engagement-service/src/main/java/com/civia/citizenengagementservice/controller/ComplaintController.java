@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/complaints")
+@RequestMapping({"/api/complaints", "/api/citizen-engagement/api/complaints"})
 public class ComplaintController {
 
     private final ComplaintService complaintService;

@@ -26,7 +26,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
-@RequestMapping("/api/equipments")
+@RequestMapping({"/api/equipments", "/api/infrastructure/api/equipments"})
 @RequiredArgsConstructor
 public class EquipmentController {
 

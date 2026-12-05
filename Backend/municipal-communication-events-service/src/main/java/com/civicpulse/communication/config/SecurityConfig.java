@@ -43,17 +43,38 @@ public class SecurityConfig {
                     .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/actuator/**").permitAll()
 
                     // CITIZEN can read published announcements and open events
-                    .requestMatchers(HttpMethod.GET, "/api/v1/announcements/**", "/api/v1/events/**", "/api/v1/categories/**", "/api/v1/venues/**").permitAll()
+                    .requestMatchers(HttpMethod.GET,
+                            "/api/v1/announcements/**", "/api/v1/events/**",
+                            "/api/v1/categories/**", "/api/v1/venues/**",
+                            "/api/municipal-communication-events/api/v1/announcements/**",
+                            "/api/municipal-communication-events/api/v1/events/**",
+                            "/api/municipal-communication-events/api/v1/categories/**",
+                            "/api/municipal-communication-events/api/v1/venues/**").permitAll()
 
                     // CITIZEN registration endpoints
-                    .requestMatchers(HttpMethod.POST, "/api/v1/events/*/registrations", "/api/v1/events/*/registrations/cancel").hasAnyRole("CITIZEN", "DEPARTMENT_MANAGER", "ADMIN")
-                    .requestMatchers(HttpMethod.DELETE, "/api/v1/events/*/registrations").hasAnyRole("CITIZEN", "DEPARTMENT_MANAGER", "ADMIN")
+                    .requestMatchers(HttpMethod.POST,
+                            "/api/v1/events/*/registrations", "/api/v1/events/*/registrations/cancel",
+                            "/api/municipal-communication-events/api/v1/events/*/registrations",
+                            "/api/municipal-communication-events/api/v1/events/*/registrations/cancel")
+                            .hasAnyRole("CITIZEN", "DEPARTMENT_MANAGER", "ADMIN")
+                    .requestMatchers(HttpMethod.DELETE,
+                            "/api/v1/events/*/registrations",
+                            "/api/municipal-communication-events/api/v1/events/*/registrations")
+                            .hasAnyRole("CITIZEN", "DEPARTMENT_MANAGER", "ADMIN")
 
                     // DEPARTMENT_MANAGER: publish announcements and events for their department
-                    .requestMatchers("/api/v1/announcements/**", "/api/v1/events/**").hasAnyRole("DEPARTMENT_MANAGER", "ADMIN")
+                    .requestMatchers(
+                            "/api/v1/announcements/**", "/api/v1/events/**",
+                            "/api/municipal-communication-events/api/v1/announcements/**",
+                            "/api/municipal-communication-events/api/v1/events/**")
+                            .hasAnyRole("DEPARTMENT_MANAGER", "ADMIN")
 
                     // ADMIN: manage categories and venues, full access
-                    .requestMatchers("/api/v1/categories/**", "/api/v1/venues/**").hasRole("ADMIN")
+                    .requestMatchers(
+                            "/api/v1/categories/**", "/api/v1/venues/**",
+                            "/api/municipal-communication-events/api/v1/categories/**",
+                            "/api/municipal-communication-events/api/v1/venues/**")
+                            .hasRole("ADMIN")
 
                     .anyRequest().authenticated()
             ).oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));

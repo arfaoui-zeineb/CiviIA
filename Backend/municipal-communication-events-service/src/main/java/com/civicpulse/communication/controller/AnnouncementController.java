@@ -22,7 +22,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/announcements")
+@RequestMapping({"/api/v1/announcements", "/api/municipal-communication-events/api/v1/announcements"})
 @RequiredArgsConstructor
 @Tag(name = "Announcements", description = "Endpoints for managing municipal announcements, publishing, archiving and attachments")
 public class AnnouncementController {

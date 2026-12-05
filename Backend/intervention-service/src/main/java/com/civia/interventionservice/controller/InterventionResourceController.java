@@ -26,13 +26,15 @@ public class InterventionResourceController {
         this.service = service;
     }
 
-    @GetMapping("/api/interventions/{interventionId}/resources")
+    @GetMapping({"/api/interventions/{interventionId}/resources",
+            "/api/intervention/api/interventions/{interventionId}/resources"})
     @Operation(summary = "Lister les ressources d'une intervention")
     public List<ResourceResponse> findAll(@PathVariable Long interventionId) {
         return service.findAll(interventionId);
     }
 
-    @PostMapping("/api/interventions/{interventionId}/resources")
+    @PostMapping({"/api/interventions/{interventionId}/resources",
+            "/api/intervention/api/interventions/{interventionId}/resources"})
     @Operation(summary = "Ajouter une ressource à une intervention")
     public ResponseEntity<ResourceResponse> create(
             @PathVariable Long interventionId,
@@ -41,13 +43,13 @@ public class InterventionResourceController {
         return ResponseEntity.status(201).body(service.create(interventionId, request));
     }
 
-    @PutMapping("/api/intervention-resources/{id}")
+    @PutMapping({"/api/intervention-resources/{id}", "/api/intervention/api/intervention-resources/{id}"})
     @Operation(summary = "Mettre à jour une ressource liée")
     public ResourceResponse update(@PathVariable Long id, @Valid @RequestBody ResourceRequest request) {
         return service.update(id, request);
     }
 
-    @DeleteMapping("/api/intervention-resources/{id}")
+    @DeleteMapping({"/api/intervention-resources/{id}", "/api/intervention/api/intervention-resources/{id}"})
     @Operation(summary = "Retirer une ressource d'une intervention")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);

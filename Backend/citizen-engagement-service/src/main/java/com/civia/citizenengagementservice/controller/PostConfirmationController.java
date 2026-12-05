@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/confirmations")
+@RequestMapping({"/api/confirmations", "/api/citizen-engagement/api/confirmations"})
 public class PostConfirmationController {
 
     private final PostConfirmationService confirmationService;

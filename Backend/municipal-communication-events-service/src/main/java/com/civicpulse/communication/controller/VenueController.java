@@ -16,7 +16,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
-@RequestMapping("/api/v1/venues")
+@RequestMapping({"/api/v1/venues", "/api/municipal-communication-events/api/v1/venues"})
 @RequiredArgsConstructor
 @Tag(name = "Venues", description = "Endpoints for managing municipal venues")
 public class VenueController {

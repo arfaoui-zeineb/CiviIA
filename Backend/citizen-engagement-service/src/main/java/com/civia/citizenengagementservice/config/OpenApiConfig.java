@@ -8,8 +8,8 @@ import org.springframework.context.annotation.Configuration;
 @OpenAPIDefinition(
         servers = {
                 @Server(
-                        url = "/citizen-engagement-service",
-                        description = "API Gateway"
+                        url = "/",
+                        description = "Direct service or API Gateway"
                 )
         }
 )

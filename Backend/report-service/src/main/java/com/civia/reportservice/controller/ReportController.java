@@ -37,7 +37,7 @@ import java.net.URI;
 import java.time.Instant;
 
 @RestController
-@RequestMapping("/api/v1/reports")
+@RequestMapping({"/api/v1/reports", "/api/report/api/v1/reports"})
 @RequiredArgsConstructor
 @Tag(name = "Reports", description = "Endpoints for managing citizen reports and status lifecycle")
 public class ReportController {

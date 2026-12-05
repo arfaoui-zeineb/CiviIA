@@ -25,13 +25,15 @@ public class InterventionEvidenceController {
         this.service = service;
     }
 
-    @GetMapping("/api/interventions/{interventionId}/evidence")
+    @GetMapping({"/api/interventions/{interventionId}/evidence",
+            "/api/intervention/api/interventions/{interventionId}/evidence"})
     @Operation(summary = "Lister les preuves d'une intervention")
     public List<EvidenceResponse> findAll(@PathVariable Long interventionId) {
         return service.findAll(interventionId);
     }
 
-    @PostMapping("/api/interventions/{interventionId}/evidence")
+    @PostMapping({"/api/interventions/{interventionId}/evidence",
+            "/api/intervention/api/interventions/{interventionId}/evidence"})
     @Operation(summary = "Ajouter une preuve à une intervention")
     public ResponseEntity<EvidenceResponse> create(
             @PathVariable Long interventionId,
@@ -40,7 +42,7 @@ public class InterventionEvidenceController {
         return ResponseEntity.status(201).body(service.create(interventionId, request));
     }
 
-    @DeleteMapping("/api/intervention-evidence/{id}")
+    @DeleteMapping({"/api/intervention-evidence/{id}", "/api/intervention/api/intervention-evidence/{id}"})
     @Operation(summary = "Supprimer une preuve")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);

@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping({"/api/teams", "/Team"})
+@RequestMapping({"/api/teams", "/Team", "/api/resource-logistics/api/teams"})
 public class TeamController {
 
     private final ITeamService teamService;

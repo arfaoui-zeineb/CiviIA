@@ -20,7 +20,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/interventions")
+@RequestMapping({"/api/interventions", "/api/intervention/api/interventions"})
 @Tag(name = "Interventions", description = "Création, consultation, mise à jour et annulation des interventions")
 public class InterventionController {
     private final InterventionService service;

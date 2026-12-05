@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/reports/{reportId}/history")
+@RequestMapping({"/api/v1/reports/{reportId}/history", "/api/report/api/v1/reports/{reportId}/history"})
 @RequiredArgsConstructor
 @Tag(name = "Report History", description = "Read-only access to status change audit history")
 public class ReportHistoryController {

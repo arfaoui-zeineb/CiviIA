@@ -27,13 +27,15 @@ public class InterventionTaskController {
         this.service = service;
     }
 
-    @GetMapping("/api/interventions/{interventionId}/tasks")
+    @GetMapping({"/api/interventions/{interventionId}/tasks",
+            "/api/intervention/api/interventions/{interventionId}/tasks"})
     @Operation(summary = "Lister les tâches d'une intervention")
     public List<TaskResponse> findAll(@PathVariable Long interventionId) {
         return service.findAll(interventionId);
     }
 
-    @PostMapping("/api/interventions/{interventionId}/tasks")
+    @PostMapping({"/api/interventions/{interventionId}/tasks",
+            "/api/intervention/api/interventions/{interventionId}/tasks"})
     @Operation(summary = "Ajouter une tâche à une intervention")
     public ResponseEntity<TaskResponse> create(
             @PathVariable Long interventionId,
@@ -42,13 +44,13 @@ public class InterventionTaskController {
         return ResponseEntity.status(201).body(service.create(interventionId, request));
     }
 
-    @PutMapping("/api/intervention-tasks/{id}")
+    @PutMapping({"/api/intervention-tasks/{id}", "/api/intervention/api/intervention-tasks/{id}"})
     @Operation(summary = "Mettre à jour une tâche")
     public TaskResponse update(@PathVariable Long id, @Valid @RequestBody TaskRequest request) {
         return service.update(id, request);
     }
 
-    @DeleteMapping("/api/intervention-tasks/{id}")
+    @DeleteMapping({"/api/intervention-tasks/{id}", "/api/intervention/api/intervention-tasks/{id}"})
     @Operation(summary = "Supprimer une tâche")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);

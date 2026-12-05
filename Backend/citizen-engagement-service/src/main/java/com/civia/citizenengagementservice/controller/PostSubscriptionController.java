@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/subscriptions")
+@RequestMapping({"/api/subscriptions", "/api/citizen-engagement/api/subscriptions"})
 public class PostSubscriptionController {
 
     private final PostSubscriptionService subscriptionService;

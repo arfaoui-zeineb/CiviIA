@@ -26,12 +26,14 @@ public class MaintenanceController {
 
     private final MaintenanceService service;
 
-    @GetMapping("/api/equipments/{id}/maintenance-records")
+    @GetMapping({"/api/equipments/{id}/maintenance-records",
+            "/api/infrastructure/api/equipments/{id}/maintenance-records"})
     public Page<MaintenanceResponse> list(@PathVariable String id, Pageable pageable) {
         return service.list(id, pageable);
     }
 
-    @PostMapping("/api/equipments/{id}/maintenance-records")
+    @PostMapping({"/api/equipments/{id}/maintenance-records",
+            "/api/infrastructure/api/equipments/{id}/maintenance-records"})
     public ResponseEntity<MaintenanceResponse> add(@PathVariable String id,
                                                    @Valid @RequestBody MaintenanceRequest request) {
         MaintenanceResponse created = service.add(id, request);
@@ -39,18 +41,18 @@ public class MaintenanceController {
         return ResponseEntity.created(location).body(created);
     }
 
-    @GetMapping("/api/maintenance-records/{id}")
+    @GetMapping({"/api/maintenance-records/{id}", "/api/infrastructure/api/maintenance-records/{id}"})
     public MaintenanceResponse get(@PathVariable String id) {
         return service.findById(id);
     }
 
-    @PutMapping("/api/maintenance-records/{id}")
+    @PutMapping({"/api/maintenance-records/{id}", "/api/infrastructure/api/maintenance-records/{id}"})
     public MaintenanceResponse update(@PathVariable String id,
                                       @Valid @RequestBody MaintenanceRequest request) {
         return service.update(id, request);
     }
 
-    @DeleteMapping("/api/maintenance-records/{id}")
+    @DeleteMapping({"/api/maintenance-records/{id}", "/api/infrastructure/api/maintenance-records/{id}"})
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable String id) {
         service.delete(id);

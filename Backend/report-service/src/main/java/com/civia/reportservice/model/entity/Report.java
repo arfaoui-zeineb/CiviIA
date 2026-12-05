@@ -3,6 +3,7 @@ package com.civia.reportservice.model.entity;
 import com.civia.reportservice.model.enums.ReportStatus;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -68,6 +69,7 @@ public class Report {
      * Optional logical reference to the equipment in infrastructure-service.
      * No JPA relationship or FK constraint.
      */
+    @Convert(converter = LongIdStringConverter.class)
     @Column(name = "equipment_id")
     private String equipmentId;
 

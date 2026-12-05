@@ -21,7 +21,7 @@ import java.net.URI;
 import java.time.OffsetDateTime;
 
 @RestController
-@RequestMapping("/api/v1/events")
+@RequestMapping({"/api/v1/events", "/api/municipal-communication-events/api/v1/events"})
 @RequiredArgsConstructor
 @Tag(name = "Events", description = "Endpoints for managing municipal events and citizen registrations")
 public class EventController {

@@ -15,8 +15,8 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .servers(List.of(
                         new Server()
-                                .url("/intervention-service")
-                                .description("API Gateway")
+                                .url("/")
+                                .description("Direct service or API Gateway")
                 ));
     }
 }

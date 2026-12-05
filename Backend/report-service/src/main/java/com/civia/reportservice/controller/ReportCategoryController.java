@@ -28,7 +28,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
-@RequestMapping("/api/v1/report-categories")
+@RequestMapping({"/api/v1/report-categories", "/api/report/api/v1/report-categories"})
 @RequiredArgsConstructor
 @Tag(name = "Report Categories", description = "Endpoints for managing report categories")
 public class ReportCategoryController {
